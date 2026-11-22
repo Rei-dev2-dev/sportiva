@@ -1,0 +1,422 @@
+/* ===================================================
+   SPORTIVA ARENA - MINISO SPORTS RESERVATION SYSTEM
+   Design System: Modern, Clean, Minimalist, Premium & Sporty
+   Color Palette: Pure White, Crimson Sporty Red (#E11D48), Deep Slate (#0F172A), Silver Gray
+   =================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap');
+
+:root {
+    --sp-red: #E11D48;
+    --sp-red-hover: #BE123C;
+    --sp-red-light: #FFE4E6;
+    --sp-red-glow: rgba(225, 29, 72, 0.18);
+    --sp-black: #0F172A;
+    --sp-dark: #1E293B;
+    --sp-gray-bg: #F8FAFC;
+    --sp-gray-border: #E2E8F0;
+    --sp-gray-muted: #64748B;
+    --sp-white: #FFFFFF;
+    
+    /* Status Colors */
+    --sp-slot-available: #10B981;
+    --sp-slot-pending: #F59E0B;
+    --sp-slot-booked: #EF4444;
+    --sp-slot-closed: #94A3B8;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: var(--sp-gray-bg);
+    color: var(--sp-dark);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, h6, .brand-font {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--sp-black);
+}
+
+/* Links & Buttons */
+a {
+    color: var(--sp-red);
+    text-decoration: none;
+    transition: all 0.2s ease-in-out;
+}
+a:hover {
+    color: var(--sp-red-hover);
+}
+
+.btn-sportiva {
+    background: linear-gradient(135deg, var(--sp-red) 0%, #BE123C 100%);
+    color: #fff;
+    border: none;
+    font-weight: 600;
+    border-radius: 10px;
+    padding: 0.65rem 1.4rem;
+    box-shadow: 0 4px 14px var(--sp-red-glow);
+    transition: all 0.25s ease;
+}
+.btn-sportiva:hover {
+    background: linear-gradient(135deg, #BE123C 0%, #9F1239 100%);
+    color: #fff;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(225, 29, 72, 0.35);
+}
+
+.btn-sportiva-outline {
+    background: transparent;
+    color: var(--sp-red);
+    border: 1.8px solid var(--sp-red);
+    font-weight: 600;
+    border-radius: 10px;
+    padding: 0.6rem 1.3rem;
+    transition: all 0.25s ease;
+}
+.btn-sportiva-outline:hover {
+    background: var(--sp-red);
+    color: #fff;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 14px var(--sp-red-glow);
+}
+
+.btn-sportiva-dark {
+    background: var(--sp-black);
+    color: #fff;
+    border: none;
+    font-weight: 600;
+    border-radius: 10px;
+    padding: 0.65rem 1.4rem;
+    transition: all 0.25s ease;
+}
+.btn-sportiva-dark:hover {
+    background: #1E293B;
+    color: #fff;
+    transform: translateY(-2px);
+}
+
+/* Card Styling */
+.sp-card {
+    background: #ffffff;
+    border-radius: 16px;
+    border: 1px solid var(--sp-gray-border);
+    box-shadow: 0 4px 20px rgba(15, 23, 42, 0.04);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.sp-card:hover {
+    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+}
+.sp-card-interactive:hover {
+    transform: translateY(-4px);
+}
+.sp-card-interactive:hover .court-card-img {
+    transform: scale(1.05);
+}
+
+/* Image Wrappers & Aspect Ratios */
+.court-card-img-wrapper {
+    position: relative;
+    width: 100%;
+    height: 190px;
+    overflow: hidden;
+    background: #0F172A;
+}
+.court-card-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    transition: transform 0.4s ease;
+}
+.hero-banner-frame {
+    position: relative;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 20px 40px rgba(15, 23, 42, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+}
+.hero-banner-img {
+    width: 100%;
+    height: 380px;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+}
+.facility-card-img-wrapper {
+    position: relative;
+    width: 100%;
+    height: 170px;
+    overflow: hidden;
+    border-radius: 12px 12px 0 0;
+}
+.facility-card-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.35s ease;
+}
+.sp-card:hover .facility-card-img {
+    transform: scale(1.04);
+}
+.tournament-card-img-wrapper {
+    position: relative;
+    width: 100%;
+    height: 200px;
+    overflow: hidden;
+    border-radius: 12px 12px 0 0;
+}
+.tournament-card-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    transition: transform 0.35s ease;
+}
+.sp-card:hover .tournament-card-img {
+    transform: scale(1.04);
+}
+.court-detail-img {
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+/* Header & Navbar */
+.sp-navbar {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--sp-gray-border);
+    transition: all 0.3s ease;
+}
+.sp-brand {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 800;
+    font-size: 1.5rem;
+    color: var(--sp-black);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.sp-brand .brand-badge {
+    background: var(--sp-red);
+    color: white;
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-size: 0.75rem;
+    letter-spacing: 1px;
+    font-weight: 800;
+}
+.sp-brand .brand-sub {
+    font-size: 0.75rem;
+    color: var(--sp-gray-muted);
+    font-weight: 500;
+    display: block;
+    line-height: 1;
+}
+
+/* Hero Section */
+.hero-gradient {
+    background: radial-gradient(circle at 85% 20%, rgba(225, 29, 72, 0.12) 0%, rgba(255, 255, 255, 0) 50%),
+                linear-gradient(180deg, #FFFFFF 0%, #F8FAFC 100%);
+    border-bottom: 1px solid var(--sp-gray-border);
+}
+
+/* Calendar Slot Grid */
+.slot-legend-box {
+    display: inline-block;
+    width: 14px;
+    height: 14px;
+    border-radius: 4px;
+    margin-right: 6px;
+    vertical-align: middle;
+}
+.slot-legend-available { background-color: var(--sp-slot-available); }
+.slot-legend-pending { background-color: var(--sp-slot-pending); }
+.slot-legend-booked { background-color: var(--sp-slot-booked); }
+.slot-legend-closed { background-color: var(--sp-slot-closed); }
+
+.slots-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+    gap: 12px;
+}
+
+.time-slot-card {
+    padding: 12px;
+    border-radius: 12px;
+    text-align: center;
+    border: 2px solid transparent;
+    cursor: pointer;
+    position: relative;
+    user-select: none;
+    transition: all 0.2s ease;
+}
+
+.time-slot-card .time-text {
+    font-weight: 700;
+    font-size: 0.95rem;
+    display: block;
+}
+.time-slot-card .status-text {
+    font-size: 0.75rem;
+    font-weight: 600;
+    margin-top: 4px;
+    display: block;
+}
+
+/* Slot Variants */
+.time-slot-available {
+    background-color: #ECFDF5;
+    border-color: #A7F3D0;
+    color: #065F46;
+}
+.time-slot-available:hover {
+    background-color: #D1FAE5;
+    transform: scale(1.03);
+    border-color: var(--sp-slot-available);
+}
+.time-slot-available.selected {
+    background-color: var(--sp-red);
+    border-color: #9F1239;
+    color: #ffffff;
+    box-shadow: 0 4px 12px var(--sp-red-glow);
+}
+
+.time-slot-pending {
+    background-color: #FFFBEB;
+    border-color: #FDE68A;
+    color: #92400E;
+    cursor: not-allowed;
+    opacity: 0.9;
+}
+
+.time-slot-booked {
+    background-color: #FEF2F2;
+    border-color: #FECACA;
+    color: #991B1B;
+    cursor: not-allowed;
+    opacity: 0.85;
+}
+
+.time-slot-closed {
+    background-color: #F1F5F9;
+    border-color: #E2E8F0;
+    color: #64748B;
+    cursor: not-allowed;
+    opacity: 0.65;
+}
+
+/* Dashboard Sidebar */
+.sp-sidebar {
+    width: 260px;
+    min-height: 100vh;
+    background: #0F172A;
+    color: #94A3B8;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+    transition: all 0.3s ease;
+}
+
+.sp-sidebar .sidebar-brand {
+    padding: 24px 20px;
+    border-bottom: 1px solid #1E293B;
+}
+
+.sp-sidebar .nav-item {
+    margin: 4px 12px;
+}
+
+.sp-sidebar .nav-link {
+    color: #94A3B8;
+    padding: 10px 16px;
+    border-radius: 10px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    transition: all 0.2s ease;
+}
+
+.sp-sidebar .nav-link i {
+    font-size: 1.15rem;
+}
+
+.sp-sidebar .nav-link:hover {
+    color: #FFFFFF;
+    background: #1E293B;
+}
+
+.sp-sidebar .nav-link.active {
+    color: #FFFFFF;
+    background: var(--sp-red);
+    font-weight: 600;
+    box-shadow: 0 4px 14px var(--sp-red-glow);
+}
+
+.sp-main-content {
+    margin-left: 260px;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.sp-topbar {
+    background: #ffffff;
+    border-bottom: 1px solid var(--sp-gray-border);
+    padding: 14px 28px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* Badges */
+.badge-sportiva {
+    background-color: var(--sp-red-light);
+    color: var(--sp-red);
+    font-weight: 600;
+    border-radius: 6px;
+    padding: 4px 10px;
+}
+
+/* Invoice Thermal Receipt Print Styling */
+@media print {
+    body * {
+        visibility: hidden;
+    }
+    #printable-receipt, #printable-receipt * {
+        visibility: visible;
+    }
+    #printable-receipt {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        max-width: 480px;
+        margin: 0 auto;
+        padding: 20px;
+        box-shadow: none !important;
+        border: none !important;
+    }
+    .no-print {
+        display: none !important;
+    }
+}
+
+/* Responsive */
+@media (max-width: 991.98px) {
+    .sp-sidebar {
+        transform: translateX(-100%);
+    }
+    .sp-sidebar.show {
+        transform: translateX(0);
+    }
+    .sp-main-content {
+        margin-left: 0;
+    }
+}
