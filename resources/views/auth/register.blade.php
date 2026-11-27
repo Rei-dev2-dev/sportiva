@@ -9,8 +9,7 @@
             <div class="card sp-card border-0 p-4 p-md-5">
                 <div class="text-center mb-4">
                     <div class="sp-brand justify-content-center mb-2">
-                        <span class="brand-badge fs-5"><i class="bi bi-lightning-charge-fill"></i></span>
-                        <span class="fs-3">SPORTIVA</span>
+                        <img src="images/Logo-Sportiva.png" alt="SPORTIVA" class="img-fluid" style="max-height: 80px;">
                     </div>
                     <h4 class="fw-bold mb-1">Daftar Akun Member</h4>
                     <p class="text-muted small">Bergabung untuk kemudahan booking lapangan dan turnamen olahraga.</p>

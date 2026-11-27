@@ -14,6 +14,8 @@
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.2/dist/chart.umd.min.js"></script>
     <!-- Custom Sportiva CSS -->
     <link rel="stylesheet" href="{{ asset('css/sportiva.css') }}">
+
+    <link rel="icon" type="image/png" href="{{ asset('favicon.png') }}">
     @stack('styles')
 </head>
 <body class="bg-light">
@@ -22,10 +24,8 @@
     <aside class="sp-sidebar" id="sidebarMenu">
         <div class="sidebar-brand d-flex align-items-center justify-content-between">
             <a href="{{ route('home') }}" class="sp-brand text-white text-decoration-none">
-                <span class="brand-badge"><i class="bi bi-lightning-charge-fill"></i></span>
                 <div>
                     <span>SPORTIVA</span>
-                    <span class="brand-sub text-white-50">LAPANGAN MINISO</span>
                 </div>
             </a>
             <button class="btn btn-link text-white d-lg-none p-0" id="closeSidebarBtn">

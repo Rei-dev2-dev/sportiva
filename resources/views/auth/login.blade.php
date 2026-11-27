@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Masuk ke Akun - SPORTIVA Lapangan Miniso')
+@section('title', 'Masuk ke Akun - SPORTIVA')
 
 @section('content')
 <div class="container py-5">
@@ -9,8 +9,7 @@
             <div class="card sp-card border-0 p-4 p-md-5">
                 <div class="text-center mb-4">
                     <div class="sp-brand justify-content-center mb-2">
-                        <span class="brand-badge fs-5"><i class="bi bi-lightning-charge-fill"></i></span>
-                        <span class="fs-3">SPORTIVA</span>
+                        <img src="images/Logo-Sportiva.png" alt="SPORTIVA" class="img-fluid" style="max-height: 80px;">
                     </div>
                     <h4 class="fw-bold mb-1">Selamat Datang Kembali</h4>
                     <p class="text-muted small">Masuk untuk memesan lapangan atau mengelola turnamen.</p>
@@ -57,27 +56,6 @@
                         Belum punya akun? <a href="{{ route('register') }}" class="fw-bold text-danger">Daftar Akun Baru</a>
                     </div>
                 </form>
-
-                <!-- Quick Login Demo Credentials Card -->
-                <div class="mt-4 pt-4 border-top">
-                    <p class="small fw-bold text-muted mb-2 text-center text-uppercase" style="font-size: 0.72rem; letter-spacing: 0.5px;">
-                        <i class="bi bi-key-fill text-warning me-1"></i>Akun Demo Tersedia (Klik untuk isi otomatis)
-                    </p>
-                    <div class="d-grid gap-2">
-                        <button type="button" class="btn btn-sm btn-outline-secondary text-start" onclick="fillLogin('admin@sportiva.com', 'password')">
-                            <span class="badge bg-danger me-1">Admin</span> admin@sportiva.com (pass: password)
-                        </button>
-                        <button type="button" class="btn btn-sm btn-outline-secondary text-start" onclick="fillLogin('kasir@sportiva.com', 'password')">
-                            <span class="badge bg-primary me-1">Kasir</span> kasir@sportiva.com (pass: password)
-                        </button>
-                        <button type="button" class="btn btn-sm btn-outline-secondary text-start" onclick="fillLogin('reza@gmail.com', 'password')">
-                            <span class="badge bg-warning text-dark me-1">VIP Member</span> reza@gmail.com (pass: password)
-                        </button>
-                        <button type="button" class="btn btn-sm btn-outline-secondary text-start" onclick="fillLogin('budi@gmail.com', 'password')">
-                            <span class="badge bg-secondary me-1">Regular</span> budi@gmail.com (pass: password)
-                        </button>
-                    </div>
-                </div>
             </div>
         </div>
     </div>
