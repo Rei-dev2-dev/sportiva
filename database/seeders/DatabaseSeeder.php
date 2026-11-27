@@ -92,6 +92,14 @@ class DatabaseSeeder extends Seeder
             'is_active' => true,
         ]);
 
+         $minisoccerType = CourtType::create([
+            'name' => 'minisoccer',
+            'slug' => 'minisoccer',
+            'description' => 'Lapangan minisoccer dengan rumput sintetis berkualitas tinggi, dilengkapi dengan pencahayaan LED dan sistem drainase yang baik untuk permainan yang nyaman.',
+            'icon' => 'bi-soccer',
+            'is_active' => true,
+        ]);
+
         // 3. Data Lapangan
         $courtFutsal1 = Court::create([
             'court_type_id' => $futsalType->id,
