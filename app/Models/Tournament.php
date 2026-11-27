@@ -72,14 +72,30 @@ class Tournament extends Model
 
     public function getBannerUrlAttribute(): string
     {
-        if ($this->banner_image && file_exists(public_path('storage/' . $this->banner_image))) {
-            return asset('storage/' . $this->banner_image);
-        }
+        // 1. Ambil langsung dari folder public/images/tournaments/
         if ($this->banner_image && file_exists(public_path('images/' . $this->banner_image))) {
             return asset('images/' . $this->banner_image);
         }
 
-        if (str_contains($this->slug, 'futsal') || $this->category === 'futsal') {
+        if ($this->banner_image && file_exists(public_path('images/tournaments/' . basename($this->banner_image)))) {
+            return asset('images/tournaments/' . basename($this->banner_image));
+        }
+
+        if (str_contains($this->slug ?? '', 'futsal') || $this->category === 'futsal') {
+            if (file_exists(public_path('images/tournaments/banner-futsal.jpg'))) {
+                return asset('images/tournaments/banner-futsal.jpg');
+            }
+        } else {
+            if (file_exists(public_path('images/tournaments/banner-badminton.jpg'))) {
+                return asset('images/tournaments/banner-badminton.jpg');
+            }
+        }
+
+        if ($this->banner_image && file_exists(public_path('storage/' . $this->banner_image))) {
+            return asset('storage/' . $this->banner_image);
+        }
+
+        if (str_contains($this->slug ?? '', 'futsal') || $this->category === 'futsal') {
             return asset('images/tournaments/banner-futsal.jpg');
         }
         return asset('images/tournaments/banner-badminton.jpg');
