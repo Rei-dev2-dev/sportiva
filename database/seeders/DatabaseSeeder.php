@@ -30,7 +30,7 @@ class DatabaseSeeder extends Seeder
         $admin = User::create([
             'name' => 'Admin Pengelola Sportiva',
             'email' => 'admin@sportiva.com',
-            'phone' => '081234567890',
+            'phone' => '081234567888',
             'role' => 'admin',
             'is_member_tetap' => false,
             'password' => Hash::make('password'),
@@ -40,7 +40,7 @@ class DatabaseSeeder extends Seeder
         $cashier = User::create([
             'name' => 'Kasir Utama Sportiva',
             'email' => 'kasir@sportiva.com',
-            'phone' => '081234567891',
+            'phone' => '081234567889',
             'role' => 'cashier',
             'is_member_tetap' => false,
             'password' => Hash::make('password'),
@@ -48,9 +48,9 @@ class DatabaseSeeder extends Seeder
         ]);
 
         $memberTetap = User::create([
-            'name' => 'Reza Pratama (Member Tetap)',
-            'email' => 'reza@gmail.com',
-            'phone' => '081298765432',
+            'name' => 'Hilal Romadon (Member Tetap)',
+            'email' => 'hilal@gmail.com',
+            'phone' => '081234567890',
             'role' => 'member',
             'is_member_tetap' => true,
             'password' => Hash::make('password'),
@@ -58,19 +58,9 @@ class DatabaseSeeder extends Seeder
         ]);
 
         $memberRegular = User::create([
-            'name' => 'Budi Santoso',
-            'email' => 'budi@gmail.com',
-            'phone' => '085711223344',
-            'role' => 'member',
-            'is_member_tetap' => false,
-            'password' => Hash::make('password'),
-            'email_verified_at' => now(),
-        ]);
-
-        $memberLain = User::create([
-            'name' => 'Dimas Wicaksono',
-            'email' => 'dimas@gmail.com',
-            'phone' => '085699887766',
+            'name' => 'Yusuf Rahman (Member Reguler)',
+            'email' => 'yusuf@gmail.com',
+            'phone' => '081234567891',
             'role' => 'member',
             'is_member_tetap' => false,
             'password' => Hash::make('password'),
@@ -91,6 +81,14 @@ class DatabaseSeeder extends Seeder
             'slug' => 'badminton',
             'description' => 'Lapangan bulu tangkis berstandar BWF dengan karpet vinyl peredam benturan sendi dan pencahayaan LED glare-free 500 lux.',
             'icon' => 'bi-trophy',
+            'is_active' => true,
+        ]);
+
+        $padelType = CourtType::create([
+            'name' => 'Padel',
+            'slug' => 'padel',
+            'description' => 'Lapangan padel dengan permukaan beton yang dirancang untuk memberikan performa optimal dalam permainan padel.',
+            'icon' => 'bi-basketball',
             'is_active' => true,
         ]);
 
@@ -401,38 +399,6 @@ class DatabaseSeeder extends Seeder
             'verified_by' => $cashier->id,
             'verified_at' => Carbon::now()->subMinutes(15),
             'notes' => 'Bukti transfer BCA valid.',
-        ]);
-
-        // Booking 3: Hari ini Badminton Court 2 jam 20:00 - 22:00 (Pending verifikasi)
-        $b3 = Booking::create([
-            'booking_code' => 'SPT-' . date('Ymd') . '-0003',
-            'user_id' => $memberLain->id,
-            'court_id' => $courtBadminton2->id,
-            'booking_date' => $today,
-            'start_time' => '20:00:00',
-            'end_time' => '22:00:00',
-            'duration_hours' => 2,
-            'price_per_hour' => 65000,
-            'subtotal' => 130000,
-            'discount_id' => null,
-            'discount_amount' => 0,
-            'total_amount' => 130000,
-            'payment_type' => 'full',
-            'dp_amount' => 0,
-            'remaining_amount' => 0,
-            'status' => 'pending',
-            'payment_deadline' => Carbon::now()->addMinutes(40),
-            'notes' => 'Upload bukti bayar sedang diverifikasi kasir',
-        ]);
-        Payment::create([
-            'payment_code' => 'PAY-202611-0003',
-            'booking_id' => $b3->id,
-            'user_id' => $memberLain->id,
-            'amount' => 130000,
-            'payment_phase' => 'full',
-            'payment_method' => 'transfer_mandiri',
-            'status' => 'pending',
-            'notes' => 'Menunggu verifikasi bukti transfer oleh kasir.',
         ]);
 
         // Booking 4: Kemarin Futsal 2 (Completed)
