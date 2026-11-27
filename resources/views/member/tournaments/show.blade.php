@@ -64,11 +64,16 @@
             </div>
 
             @if ($registration->proof_image)
-                <div class="p-3 bg-light rounded-3 border">
+                <div class="p-3 bg-light rounded-3 border mb-3">
                     <span class="small text-muted d-block mb-2">Bukti Pembayaran Pendaftaran:</span>
-                    <a href="{{ asset('storage/' . $registration->proof_image) }}" target="_blank" class="btn btn-sm btn-outline-danger">
-                        <i class="bi bi-image me-1"></i>Lihat Bukti Transfer
+                    <a href="{{ $registration->proof_url }}" target="_blank">
+                        <img src="{{ $registration->proof_url }}" alt="Bukti Transfer" class="img-fluid rounded border shadow-sm mb-2" style="max-height: 180px; object-fit: contain;">
                     </a>
+                    <div>
+                        <a href="{{ $registration->proof_url }}" target="_blank" class="small text-danger fw-semibold text-decoration-none">
+                            <i class="bi bi-arrows-fullscreen me-1"></i>Buka Ukuran Penuh
+                        </a>
+                    </div>
                 </div>
             @endif
 

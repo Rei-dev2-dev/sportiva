@@ -27,7 +27,7 @@ class TournamentSaveRequest extends FormRequest
             'category' => ['required', 'in:futsal,badminton_ganda,badminton_tunggal'],
             'prize_pool' => ['nullable', 'string', 'max:150'],
             'status' => ['required', 'in:open,ongoing,completed,cancelled'],
-            'banner_image' => ['nullable', 'image', 'mimes:jpeg,png,jpg,webp', 'max:3072'],
+            'banner_image' => ['nullable', 'image', 'mimes:jpeg,png,jpg,webp', 'max:10240'],
         ];
     }
 }

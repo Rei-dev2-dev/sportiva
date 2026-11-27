@@ -113,10 +113,10 @@
                 @if ($pendingPayment->proof_image)
                     <div class="mb-3 text-center bg-white p-2 rounded-3 border">
                         <span class="small text-muted d-block mb-2">Foto Bukti Transfer:</span>
-                        <a href="{{ asset('storage/' . $pendingPayment->proof_image) }}" target="_blank">
-                            <img src="{{ asset('storage/' . $pendingPayment->proof_image) }}" class="img-fluid rounded border" style="max-height: 250px;">
+                        <a href="{{ $pendingPayment->proof_url }}" target="_blank">
+                            <img src="{{ $pendingPayment->proof_url }}" alt="Bukti Transfer" class="img-fluid rounded border shadow-sm" style="max-height: 250px; object-fit: contain;">
                         </a>
-                        <span class="d-block text-muted small mt-1">(Klik foto untuk memperbesar)</span>
+                        <span class="d-block text-muted small mt-1">(Klik foto untuk memperbesar ukuran penuh)</span>
                     </div>
                 @else
                     <div class="alert alert-info small py-2 mb-3">Penyewa belum mengunggah file bukti transfer.</div>
@@ -210,6 +210,19 @@
                     @if ($p->verifier)
                         <div class="small text-muted mt-1" style="font-size: 0.72rem;">
                             Diverifikasi oleh: {{ $p->verifier->name }} ({{ $p->verified_at?->format('d/m/Y H:i') }})
+                        </div>
+                    @endif
+                    @if ($p->proof_image)
+                        <div class="mt-2 p-2 bg-white rounded border">
+                            <span class="small text-muted d-block mb-1">Bukti Transfer:</span>
+                            <a href="{{ $p->proof_url }}" target="_blank">
+                                <img src="{{ $p->proof_url }}" alt="Bukti Transfer" class="img-fluid rounded border shadow-sm" style="max-height: 120px; object-fit: contain;">
+                            </a>
+                            <div class="mt-1">
+                                <a href="{{ $p->proof_url }}" target="_blank" class="small text-danger fw-semibold text-decoration-none">
+                                    <i class="bi bi-arrows-fullscreen me-1"></i>Buka Ukuran Penuh
+                                </a>
+                            </div>
                         </div>
                     @endif
                 </div>

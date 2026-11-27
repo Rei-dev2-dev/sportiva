@@ -109,10 +109,16 @@
                         <span>{{ $p->method_label }}</span>
                     </div>
                     @if ($p->proof_image)
-                        <div class="mt-2">
-                            <a href="{{ asset('storage/' . $p->proof_image) }}" target="_blank" class="small text-danger fw-semibold">
-                                <i class="bi bi-image me-1"></i>Lihat Bukti Foto
+                        <div class="mt-2 p-2 bg-white rounded border">
+                            <span class="small text-muted d-block mb-1">Bukti Transfer:</span>
+                            <a href="{{ $p->proof_url }}" target="_blank" class="d-inline-block">
+                                <img src="{{ $p->proof_url }}" alt="Bukti Transfer" class="img-fluid rounded border shadow-sm" style="max-height: 180px; object-fit: contain;">
                             </a>
+                            <div class="mt-1">
+                                <a href="{{ $p->proof_url }}" target="_blank" class="small text-danger fw-semibold text-decoration-none">
+                                    <i class="bi bi-arrows-fullscreen me-1"></i>Buka Gambar Ukuran Penuh
+                                </a>
+                            </div>
                         </div>
                     @endif
                 </div>

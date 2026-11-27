@@ -70,7 +70,7 @@ class HomeController extends Controller
             'promo_code' => 'nullable|string',
         ]);
 
-        $court = Court::findOrFail($request->court_id);
+        $court = Court::with('courtType')->findOrFail($request->court_id);
         $date = $request->date;
         $slots = $this->bookingService->getAvailabilitySlots($court, $date);
 
@@ -95,7 +95,11 @@ class HomeController extends Controller
                 'name' => $court->name,
                 'code' => $court->code,
                 'floor_type' => $court->floor_type,
+                'type_name' => $court->courtType?->name ?? 'Arena',
+                'image_url' => $court->image_url,
                 'price_per_hour' => $court->getEffectivePriceForDate($date),
+                'normal_price' => (float) $court->price_per_hour,
+                'weekend_price' => (float) ($court->weekend_price_per_hour ?? 0),
             ],
             'slots' => $slots,
             'pricing' => $pricing,

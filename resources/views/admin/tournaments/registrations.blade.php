@@ -77,7 +77,7 @@
                         </td>
                         <td>
                             @if ($r->proof_image)
-                                <a href="{{ asset('storage/' . $r->proof_image) }}" target="_blank" class="btn btn-sm btn-outline-danger">
+                                <a href="{{ $r->proof_url }}" target="_blank" class="btn btn-sm btn-outline-danger">
                                     <i class="bi bi-image"></i> Bukti
                                 </a>
                             @else

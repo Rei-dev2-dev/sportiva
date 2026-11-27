@@ -64,4 +64,25 @@ class TournamentRegistration extends Model
             default => '<span class="badge bg-secondary">-</span>',
         };
     }
+
+    public function getProofUrlAttribute(): ?string
+    {
+        if (!$this->proof_image) {
+            return null;
+        }
+
+        if (file_exists(public_path('storage/' . $this->proof_image))) {
+            return asset('storage/' . $this->proof_image);
+        }
+
+        if (file_exists(storage_path('app/public/' . $this->proof_image))) {
+            return asset('storage/' . $this->proof_image);
+        }
+
+        if (file_exists(public_path('images/' . $this->proof_image))) {
+            return asset('images/' . $this->proof_image);
+        }
+
+        return asset('storage/' . $this->proof_image);
+    }
 }

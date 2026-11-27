@@ -14,7 +14,15 @@
                     <label class="form-label small fw-semibold text-muted">Pilih Lapangan Olahraga</label>
                     <select id="courtSelector" class="form-select bg-light" onchange="onCourtOrDateChange()">
                         @foreach ($courts as $c)
-                            <option value="{{ $c->id }}" {{ $selectedCourt && $selectedCourt->id === $c->id ? 'selected' : '' }}>
+                            <option value="{{ $c->id }}" 
+                                    data-image="{{ $c->image_url }}"
+                                    data-type="{{ $c->courtType->name }}"
+                                    data-code="{{ $c->code }}"
+                                    data-name="{{ $c->name }}"
+                                    data-floor="{{ $c->floor_type }}"
+                                    data-price="{{ $c->price_per_hour }}"
+                                    data-weekend="{{ $c->weekend_price_per_hour ?? 0 }}"
+                                    {{ $selectedCourt && $selectedCourt->id === $c->id ? 'selected' : '' }}>
                                 [{{ $c->courtType->name }}] {{ $c->name }} ({{ $c->code }}) - Rp {{ number_format($c->price_per_hour, 0, ',', '.') }}/jam
                             </option>
                         @endforeach
@@ -27,20 +35,20 @@
             </div>
 
             @if ($selectedCourt)
-                <div class="p-3 bg-light rounded-3 border mb-4 d-flex flex-wrap align-items-center gap-3">
-                    <img src="{{ $selectedCourt->image_url }}" alt="{{ $selectedCourt->name }}" class="rounded-3 shadow-sm" style="width: 84px; height: 56px; object-fit: cover;">
+                <div id="courtPreviewCard" class="p-3 bg-light rounded-3 border mb-4 d-flex flex-wrap align-items-center gap-3">
+                    <img id="courtPreviewImg" src="{{ $selectedCourt->image_url }}" alt="{{ $selectedCourt->name }}" class="rounded-3 shadow-sm" style="width: 84px; height: 56px; object-fit: cover;">
                     <div>
                         <div class="d-flex align-items-center gap-2 mb-1 flex-wrap">
-                            <span class="badge bg-danger">{{ $selectedCourt->courtType->name }}</span>
-                            <span class="badge bg-dark font-monospace">{{ $selectedCourt->code }}</span>
-                            <span class="fw-bold text-dark">{{ $selectedCourt->name }}</span>
+                            <span id="courtPreviewType" class="badge bg-danger">{{ $selectedCourt->courtType->name }}</span>
+                            <span id="courtPreviewCode" class="badge bg-dark font-monospace">{{ $selectedCourt->code }}</span>
+                            <span id="courtPreviewName" class="fw-bold text-dark">{{ $selectedCourt->name }}</span>
                         </div>
                         <div class="small text-muted">
-                            <i class="bi bi-layers me-1 text-danger"></i>Lantai: {{ $selectedCourt->floor_type }} &bull;
-                            <span class="text-danger fw-semibold">Rp {{ number_format($selectedCourt->price_per_hour, 0, ',', '.') }}/jam</span> (Weekday)
-                            @if ($selectedCourt->weekend_price_per_hour)
-                                &bull; <span class="text-dark fw-semibold">Rp {{ number_format($selectedCourt->weekend_price_per_hour, 0, ',', '.') }}/jam</span> (Weekend)
-                            @endif
+                            <i class="bi bi-layers me-1 text-danger"></i>Lantai: <span id="courtPreviewFloor">{{ $selectedCourt->floor_type }}</span> &bull;
+                            <span id="courtPreviewPrice" class="text-danger fw-semibold">Rp {{ number_format($selectedCourt->price_per_hour, 0, ',', '.') }}/jam</span> (Weekday)
+                            <span id="courtPreviewWeekendWrap" style="{{ $selectedCourt->weekend_price_per_hour ? '' : 'display:none;' }}">
+                                &bull; <span id="courtPreviewWeekendPrice" class="text-dark fw-semibold">Rp {{ number_format($selectedCourt->weekend_price_per_hour, 0, ',', '.') }}/jam</span> (Weekend)
+                            </span>
                         </div>
                     </div>
                 </div>
@@ -190,10 +198,54 @@
     let selectedSlotElement = null;
 
     function onCourtOrDateChange() {
-        const courtId = document.getElementById('courtSelector').value;
+        const courtSelect = document.getElementById('courtSelector');
+        const courtId = courtSelect.value;
         const date = document.getElementById('datePicker').value;
         document.getElementById('formCourtId').value = courtId;
         document.getElementById('formBookingDate').value = date;
+
+        // Update preview card secara instan dari dataset option terpilih
+        const selectedOpt = courtSelect.selectedOptions[0];
+        if (selectedOpt && selectedOpt.dataset) {
+            const img = document.getElementById('courtPreviewImg');
+            if (img && selectedOpt.dataset.image) {
+                img.src = selectedOpt.dataset.image;
+            }
+            if (img && selectedOpt.dataset.name) {
+                img.alt = selectedOpt.dataset.name;
+            }
+            const nameEl = document.getElementById('courtPreviewName');
+            if (nameEl && selectedOpt.dataset.name) {
+                nameEl.textContent = selectedOpt.dataset.name;
+            }
+            const codeEl = document.getElementById('courtPreviewCode');
+            if (codeEl && selectedOpt.dataset.code) {
+                codeEl.textContent = selectedOpt.dataset.code;
+            }
+            const typeEl = document.getElementById('courtPreviewType');
+            if (typeEl && selectedOpt.dataset.type) {
+                typeEl.textContent = selectedOpt.dataset.type;
+            }
+            const floorEl = document.getElementById('courtPreviewFloor');
+            if (floorEl && selectedOpt.dataset.floor) {
+                floorEl.textContent = selectedOpt.dataset.floor;
+            }
+            const priceEl = document.getElementById('courtPreviewPrice');
+            if (priceEl && selectedOpt.dataset.price) {
+                priceEl.textContent = 'Rp ' + Number(selectedOpt.dataset.price).toLocaleString('id-ID') + '/jam';
+            }
+            const weekendWrap = document.getElementById('courtPreviewWeekendWrap');
+            const weekendPriceEl = document.getElementById('courtPreviewWeekendPrice');
+            const weekendVal = Number(selectedOpt.dataset.weekend || 0);
+            if (weekendWrap && weekendPriceEl) {
+                if (weekendVal > 0) {
+                    weekendWrap.style.display = 'inline';
+                    weekendPriceEl.textContent = 'Rp ' + weekendVal.toLocaleString('id-ID') + '/jam';
+                } else {
+                    weekendWrap.style.display = 'none';
+                }
+            }
+        }
 
         fetch('{{ route('courts.check-availability') }}', {
             method: 'POST',
@@ -208,6 +260,23 @@
             if (data.success) {
                 renderSlots(data.slots);
                 document.getElementById('displayHourlyRate').textContent = 'Rp ' + Number(data.court.price_per_hour).toLocaleString('id-ID') + ' / jam';
+                
+                // Pastikan gambar & info terupdate sinkron dari server
+                if (data.court) {
+                    const c = data.court;
+                    const img = document.getElementById('courtPreviewImg');
+                    if (img && c.image_url) img.src = c.image_url;
+                    if (img && c.name) img.alt = c.name;
+                    const nameEl = document.getElementById('courtPreviewName');
+                    if (nameEl && c.name) nameEl.textContent = c.name;
+                    const codeEl = document.getElementById('courtPreviewCode');
+                    if (codeEl && c.code) codeEl.textContent = c.code;
+                    const typeEl = document.getElementById('courtPreviewType');
+                    if (typeEl && c.type_name) typeEl.textContent = c.type_name;
+                    const floorEl = document.getElementById('courtPreviewFloor');
+                    if (floorEl && c.floor_type) floorEl.textContent = c.floor_type;
+                }
+
                 selectedSlotElement = null;
                 document.getElementById('formStartTime').value = '';
                 document.getElementById('selectedTimeDisplay').value = '';

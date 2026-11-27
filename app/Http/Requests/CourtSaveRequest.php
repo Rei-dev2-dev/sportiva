@@ -23,7 +23,7 @@ class CourtSaveRequest extends FormRequest
             'price_per_hour' => ['required', 'numeric', 'min:0'],
             'weekend_price_per_hour' => ['nullable', 'numeric', 'min:0'],
             'description' => ['nullable', 'string'],
-            'image' => ['nullable', 'image', 'mimes:jpeg,png,jpg,webp', 'max:3072'],
+            'image' => ['nullable', 'image', 'mimes:jpeg,png,jpg,webp', 'max:10240'],
             'is_active' => ['nullable', 'boolean'],
         ];
     }

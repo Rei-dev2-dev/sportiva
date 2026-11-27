@@ -135,7 +135,7 @@
                 <form action="{{ route('member.bookings.upload-proof', $booking->id) }}" method="POST" enctype="multipart/form-data">
                     @csrf
                     <div class="mb-3">
-                        <label class="form-label small text-muted">File Bukti Transfer (JPG, PNG, WEBP maks 3MB)</label>
+                        <label class="form-label small text-muted">File Bukti Transfer (JPG, PNG, WEBP maks 10MB)</label>
                         <input type="file" name="proof_image" class="form-control" required accept="image/*">
                     </div>
                     <div class="mb-3">
@@ -171,10 +171,16 @@
                         <span>{{ $p->method_label }}</span>
                     </div>
                     @if ($p->proof_image)
-                        <div class="mt-2">
-                            <a href="{{ asset('storage/' . $p->proof_image) }}" target="_blank" class="small text-danger fw-semibold">
-                                <i class="bi bi-image me-1"></i>Lihat Bukti Transfer
+                        <div class="mt-2 p-2 bg-white rounded border">
+                            <span class="small text-muted d-block mb-1">Bukti Transfer:</span>
+                            <a href="{{ $p->proof_url }}" target="_blank">
+                                <img src="{{ $p->proof_url }}" alt="Bukti Transfer" class="img-fluid rounded border shadow-sm" style="max-height: 140px; object-fit: contain;">
                             </a>
+                            <div class="mt-1">
+                                <a href="{{ $p->proof_url }}" target="_blank" class="small text-danger fw-semibold text-decoration-none">
+                                    <i class="bi bi-arrows-fullscreen me-1"></i>Buka Ukuran Penuh
+                                </a>
+                            </div>
                         </div>
                     @endif
                     @if ($p->rejection_reason)
