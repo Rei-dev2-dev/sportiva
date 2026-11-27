@@ -89,10 +89,8 @@
             <div class="row g-4">
                 <div class="col-lg-4 col-md-6">
                     <div class="sp-brand mb-3 text-white">
-                        <span class="brand-badge"><i class="bi bi-lightning-charge-fill"></i></span>
                         <div>
-                            <span>SPORTIVA</span>
-                            <span class="brand-sub text-secondary">LAPANGAN MINISO</span>
+                            <img src="images/Logo-Sportiva1.png" alt="SPORTIVA" class="img-fluid" style="max-height: 50px;">
                         </div>
                     </div>
                     <p class="text-secondary small mb-3">
